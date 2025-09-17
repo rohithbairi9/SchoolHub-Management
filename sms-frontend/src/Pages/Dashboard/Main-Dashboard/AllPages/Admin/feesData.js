@@ -1,0 +1,85 @@
+// FeesData.js (sample duplicate data)
+export const feesData = [
+    {
+      studentName: "Rohit Sharma",
+      studentID: "STU001",
+      className: "10 A",
+      amount: 20000,
+      paidAmount: 20000,
+      status: "Paid",
+      lastPayment: "2025-08-20",
+    },
+    {
+      studentName: "Priya Verma",
+      studentID: "STU002",
+      className: "9 B",
+      amount: 18000,
+      paidAmount: 12000,
+      status: "Partial",
+      lastPayment: "2025-09-05",
+    },
+    {
+      studentName: "Rohit Sharma", // duplicate
+      studentID: "STU001",
+      className: "10 A",
+      amount: 20000,
+      paidAmount: 20000,
+      status: "Paid",
+      lastPayment: "2025-08-20",
+    },
+    {
+      studentName: "Amit Kumar",
+      studentID: "STU003",
+      className: "8 C",
+      amount: 15000,
+      paidAmount: 0,
+      status: "Overdue",
+      lastPayment: null,
+    },
+    {
+      studentName: "Priya Verma", // duplicate
+      studentID: "STU002",
+      className: "9 B",
+      amount: 18000,
+      paidAmount: 12000,
+      status: "Partial",
+      lastPayment: "2025-09-05",
+    },
+    {
+      studentName: "Sneha Reddy",
+      studentID: "STU004",
+      className: "10 B",
+      amount: 20000,
+      paidAmount: 15000,
+      status: "Partial",
+      lastPayment: "2025-08-30",
+    },
+    {
+      studentName: "Arjun Singh",
+      studentID: "STU005",
+      className: "7 A",
+      amount: 14000,
+      paidAmount: 14000,
+      status: "Paid",
+      lastPayment: "2025-09-01",
+    },
+    {
+      studentName: "Meena Gupta",
+      studentID: "STU006",
+      className: "6 A",
+      amount: 12000,
+      paidAmount: 0,
+      status: "Overdue",
+      lastPayment: null,
+    },
+    {
+      studentName: "Amit Kumar", // duplicate
+      studentID: "STU003",
+      className: "8 C",
+      amount: 15000,
+      paidAmount: 0,
+      status: "Overdue",
+      lastPayment: null,
+    },
+  ];
+  
