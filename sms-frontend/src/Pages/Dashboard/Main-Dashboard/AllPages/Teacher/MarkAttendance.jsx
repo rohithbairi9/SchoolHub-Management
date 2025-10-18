@@ -776,8 +776,159 @@
 
 // export default MarkAttendance;
 
+// import React, { useState } from "react";
+// import { Button, DatePicker, Select, Table, Radio, message } from "antd";
+
+// const MarkAttendance = () => {
+//   const [classSelected, setClassSelected] = useState("");
+//   const [sectionSelected, setSectionSelected] = useState("");
+//   const [subjectSelected, setSubjectSelected] = useState("");
+//   const [date, setDate] = useState(null);
+//   const [students, setStudents] = useState([]);
+//   const [attendance, setAttendance] = useState({});
+
+//   // Dummy student data
+//   const dummyData = {
+//     "7A": [
+//       { _id: "1", rollNo: "101", name: "Rahul Sharma" },
+//       { _id: "2", rollNo: "102", name: "Ananya Gupta" },
+//       { _id: "3", rollNo: "103", name: "Vikram Reddy" },
+//     ],
+//     "7B": [
+//       { _id: "4", rollNo: "201", name: "Meena Kumari" },
+//       { _id: "5", rollNo: "202", name: "Arjun Das" },
+//     ],
+//     "8A": [
+//       { _id: "6", rollNo: "301", name: "Sneha Patil" },
+//       { _id: "7", rollNo: "302", name: "Kiran Verma" },
+//     ],
+//   };
+
+//   const loadStudents = () => {
+//     if (!classSelected || !sectionSelected) {
+//       message.error("Please select class and section");
+//       return;
+//     }
+//     const key = `${classSelected}${sectionSelected}`;
+//     setStudents(dummyData[key] || []);
+//     if (!dummyData[key]) {
+//       message.warning("No students found for this class & section");
+//     }
+//   };
+
+//   const handleMark = (studentId, status) => {
+//     setAttendance((prev) => ({ ...prev, [studentId]: status }));
+//   };
+
+//   const submitAttendance = () => {
+//     if (!date || !classSelected || !sectionSelected || !subjectSelected) {
+//       message.error("Please fill all fields before submitting");
+//       return;
+//     }
+
+//     const attendanceSheet = students.map((s) => ({
+//       studentId: s._id,
+//       name: s.name,
+//       rollNo: s.rollNo,
+//       status: attendance[s._id] || "Absent",
+//     }));
+
+//     console.log("📌 Attendance Submitted:", {
+//       date,
+//       class: classSelected,
+//       section: sectionSelected,
+//       subject: subjectSelected,
+//       attendance: attendanceSheet,
+//     });
+
+//     message.success("Attendance submitted successfully!");
+//   };
+
+//   const columns = [
+//     { title: "Roll No", dataIndex: "rollNo", key: "rollNo" },
+//     { title: "Name", dataIndex: "name", key: "name" },
+//     {
+//       title: "Mark Attendance",
+//       key: "attendance",
+//       render: (_, record) => (
+//         <Radio.Group
+//           onChange={(e) => handleMark(record._id, e.target.value)}
+//           value={attendance[record._id] || "Absent"}
+//         >
+//           <Radio value="Present">Present</Radio>
+//           <Radio value="Absent">Absent</Radio>
+//         </Radio.Group>
+//       ),
+//     },
+//   ];
+
+//   return (
+//     <div className="p-6 bg-gray-50 min-h-screen">
+//       <h1 className="text-2xl font-bold mb-6">Mark Attendance</h1>
+
+//       {/* Class / Section / Subject / Date */}
+//       <div className="flex flex-wrap gap-4 mb-6">
+//         <Select
+//           placeholder="Select Class"
+//           onChange={setClassSelected}
+//           options={[
+//             { value: "7", label: "Class 7" },
+//             { value: "8", label: "Class 8" },
+//           ]}
+//         />
+//         <Select
+//           placeholder="Select Section"
+//           onChange={setSectionSelected}
+//           options={[
+//             { value: "A", label: "Section A" },
+//             { value: "B", label: "Section B" },
+//           ]}
+//         />
+//         <Select
+//           placeholder="Select Subject"
+//           onChange={setSubjectSelected}
+//           options={[
+//             { value: "Math", label: "Math" },
+//             { value: "Science", label: "Science" },
+//             { value: "English", label: "English" },
+//           ]}
+//         />
+//         <DatePicker onChange={(date) => setDate(date?.format("YYYY-MM-DD"))} />
+//         <Button type="primary" className="bg-indigo-600" onClick={loadStudents}>
+//           Load Students
+//         </Button>
+//       </div>
+
+//       {/* Students Table */}
+//       <Table
+//         dataSource={students}
+//         columns={columns}
+//         rowKey="_id"
+//         pagination={false}
+//       />
+
+//       {/* Submit */}
+//       {students.length > 0 && (
+//         <div className="mt-6">
+//           <Button
+//             type="primary"
+//             className="bg-green-600"
+//             onClick={submitAttendance}
+//           >
+//             Submit Attendance
+//           </Button>
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default MarkAttendance;
+
+
 import React, { useState } from "react";
 import { Button, DatePicker, Select, Table, Radio, message } from "antd";
+import Sidebar from "../../GlobalFiles/Sidebar"; // ✅ adjust path if needed
 
 const MarkAttendance = () => {
   const [classSelected, setClassSelected] = useState("");
@@ -845,7 +996,7 @@ const MarkAttendance = () => {
   };
 
   const columns = [
-    { title: "Roll No", dataIndex: "rollNo", key: "rollNo" },
+    { title: "ID", dataIndex: "rollNo", key: "rollNo" },
     { title: "Name", dataIndex: "name", key: "name" },
     {
       title: "Mark Attendance",
@@ -863,62 +1014,77 @@ const MarkAttendance = () => {
   ];
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
-      <h1 className="text-2xl font-bold mb-6">Mark Attendance</h1>
+    <div className="flex min-h-screen bg-gray-50">
+      {/* Sidebar */}
+      <Sidebar />
 
-      {/* Class / Section / Subject / Date */}
-      <div className="flex flex-wrap gap-4 mb-6">
-        <Select
-          placeholder="Select Class"
-          onChange={setClassSelected}
-          options={[
-            { value: "7", label: "Class 7" },
-            { value: "8", label: "Class 8" },
-          ]}
-        />
-        <Select
-          placeholder="Select Section"
-          onChange={setSectionSelected}
-          options={[
-            { value: "A", label: "Section A" },
-            { value: "B", label: "Section B" },
-          ]}
-        />
-        <Select
-          placeholder="Select Subject"
-          onChange={setSubjectSelected}
-          options={[
-            { value: "Math", label: "Math" },
-            { value: "Science", label: "Science" },
-            { value: "English", label: "English" },
-          ]}
-        />
-        <DatePicker onChange={(date) => setDate(date?.format("YYYY-MM-DD"))} />
-        <Button type="primary" className="bg-indigo-600" onClick={loadStudents}>
-          Load Students
-        </Button>
-      </div>
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col">
 
-      {/* Students Table */}
-      <Table
-        dataSource={students}
-        columns={columns}
-        rowKey="_id"
-        pagination={false}
-      />
+        <div className="p-6">
+          <h1 className="text-2xl font-bold mb-6">Mark Attendance</h1>
 
-      {/* Submit */}
-      {students.length > 0 && (
-        <div className="mt-6">
-          <Button
-            type="primary"
-            className="bg-green-600"
-            onClick={submitAttendance}
-          >
-            Submit Attendance
-          </Button>
+          {/* Class / Section / Subject / Date */}
+          <div className="flex flex-wrap gap-4 mb-6">
+            <Select
+              placeholder="Select Class"
+              onChange={setClassSelected}
+              options={[
+                { value: "7", label: "Class 7" },
+                { value: "8", label: "Class 8" },
+              ]}
+            />
+            <Select
+              placeholder="Select Section"
+              onChange={setSectionSelected}
+              options={[
+                { value: "A", label: "Section A" },
+                { value: "B", label: "Section B" },
+              ]}
+            />
+            <Select
+              placeholder="Select Subject"
+              onChange={setSubjectSelected}
+              options={[
+                { value: "Math", label: "Math" },
+                { value: "Science", label: "Science" },
+                { value: "English", label: "English" },
+              ]}
+            />
+            <DatePicker
+              onChange={(date) => setDate(date?.format("YYYY-MM-DD"))}
+            />
+            <Button
+              type="primary"
+              className="bg-indigo-600"
+              onClick={loadStudents}
+            >
+              Load Students
+            </Button>
+          </div>
+
+          {/* Students Table */}
+          <Table
+            dataSource={students}
+            columns={columns}
+            rowKey="_id"
+            pagination={false}
+          />
+
+          {/* Submit */}
+          {students.length > 0 && (
+            <div className="mt-6">
+              <Button
+                type="primary"
+                className="bg-green-600"
+                onClick={submitAttendance}
+              >
+                Submit Attendance
+              </Button>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

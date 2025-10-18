@@ -1227,7 +1227,7 @@ const Sidebar = () => {
             <MenuItem to="/studentprofile" icon={CgProfile} text="My Profile" />
             <MenuItem to="/myattendance" icon={MdAssignment} text="My Attendance" />
             <MenuItem to="/myfees" icon={MdOutlinePayments} text="My Fees" />
-            <MenuItem to="/studentnotices" icon={BiNotepad} text="Notices" />
+            {/* <MenuItem to="/studentnotices" icon={BiNotepad} text="Notices" /> */}
             <MenuItem to="/adddoubt" icon={AiOutlineQuestionCircle} text="Ask Doubt" />
             <MenuItem to="/myreports" icon={BsFillBookmarkCheckFill} text="My Reports" />
           </>
